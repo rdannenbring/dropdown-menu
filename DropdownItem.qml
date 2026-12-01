@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Item {
     id: root
@@ -64,7 +65,7 @@ Item {
             anchors.rightMargin: Theme.spacingM
             spacing: root.showIcon && root.showLabel ? Theme.spacingM : 0
 
-            DankIcon {
+            DIcon {
                 name: root.resolvedIcon
                 size: Theme.iconSize - 4
                 color: Theme.surfaceText
@@ -86,7 +87,7 @@ Item {
         }
 
         // Submenu expand/collapse affordance
-        DankIcon {
+        DIcon {
             visible: root.isSubmenu
             name: root.expanded ? "expand_less" : "expand_more"
             size: Theme.iconSize - 4

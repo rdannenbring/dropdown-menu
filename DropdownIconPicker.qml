@@ -4,6 +4,7 @@ import QtQuick.Effects
 import Quickshell.Io
 import qs.Common
 import qs.Widgets
+import qs.DCommon.Widgets
 
 Rectangle {
     id: root
@@ -132,7 +133,7 @@ Rectangle {
         }
     }
 
-    DankIcon {
+    DIcon {
         id: leadingIcon
         anchors.left: parent.left
         anchors.leftMargin: Theme.spacingS
@@ -167,7 +168,7 @@ Rectangle {
             visible: root.currentIcon !== ""
             anchors.verticalCenter: parent.verticalCenter
 
-            DankIcon {
+            DIcon {
                 anchors.centerIn: parent
                 name: "close"
                 size: 12
@@ -187,7 +188,7 @@ Rectangle {
             }
         }
 
-        DankIcon {
+        DIcon {
             name: iconPopup.visible ? "expand_less" : "expand_more"
             size: 16
             color: Theme.outline
@@ -233,7 +234,7 @@ Rectangle {
                     width: parent.width
                     spacing: Theme.spacingS
 
-                    DankTextField {
+                    DTextField {
                         id: searchField
                         width: parent.width - (clearSearchBtn.visible ? clearSearchBtn.width + Theme.spacingS : 0)
                         placeholderText: "Search " + root.allIcons.length + " icons…"
@@ -246,7 +247,7 @@ Rectangle {
                         visible: searchField.text !== ""
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankIcon { anchors.centerIn: parent; name: "close"; size: 16; color: Theme.surfaceText }
+                        DIcon { anchors.centerIn: parent; name: "close"; size: 16; color: Theme.surfaceText }
 
                         MouseArea {
                             id: clearSearchArea
@@ -271,7 +272,7 @@ Rectangle {
                 }
 
                 // Icon grid
-                DankFlickable {
+                DFlickable {
                     id: gridScroll
                     width: parent.width
                     height: parent.height - searchField.height
@@ -368,7 +369,7 @@ Rectangle {
                     width: parent.width
                     spacing: Theme.spacingS
 
-                    DankTextField {
+                    DTextField {
                         id: manualField
                         width: parent.width - applyBtn.width - Theme.spacingS
                         placeholderText: "Enter any icon name directly…"
@@ -382,7 +383,7 @@ Rectangle {
                         color: applyArea.containsMouse ? Theme.primaryHover : Theme.primary
                         anchors.verticalCenter: parent.verticalCenter
 
-                        DankIcon { anchors.centerIn: parent; name: "check"; size: 16; color: Theme.onPrimary }
+                        DIcon { anchors.centerIn: parent; name: "check"; size: 16; color: Theme.onPrimary }
 
                         function apply() {
                             const name = manualField.text.trim()
@@ -426,14 +427,14 @@ Rectangle {
         border.color: selected ? Theme.primary : "transparent"
         border.width: 2
 
-        DankIcon {
+        DIcon {
             name: parent.iconName
             size: 20
             color: parent.selected ? Theme.primary : Theme.surfaceText
             anchors.centerIn: parent
         }
 
-        DankTooltip {
+        DTooltip {
             visible: cellArea.containsMouse
             text: parent.iconName
         }

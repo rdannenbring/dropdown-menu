@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -779,7 +780,7 @@ PluginSettings {
 
             Row {
                 spacing: Theme.spacingS
-                DankIcon { name: "info"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
+                DIcon { name: "info"; size: Theme.iconSize; color: Theme.primary; anchors.verticalCenter: parent.verticalCenter }
                 StyledText {
                     text: "How to use"
                     font.pixelSize: Theme.fontSizeMedium
@@ -822,7 +823,7 @@ PluginSettings {
                 wrapMode: Text.WordWrap
             }
 
-            DankButton {
+            DButton {
                 id: createBtn
                 text: "Create Dropdown"
                 iconName: "add"
@@ -898,7 +899,7 @@ PluginSettings {
                             width: parent.width - 120 - Theme.spacingM
                             spacing: Theme.spacingXS
                             StyledText { text: "Name"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                            DankTextField {
+                            DTextField {
                                 id: variantNameField
                                 width: parent.width
                                 placeholderText: "My Menu"
@@ -919,7 +920,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingXS
                         StyledText { text: "Label"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankTextField {
+                        DTextField {
                             id: variantTextField
                             width: parent.width
                             placeholderText: "Menu"
@@ -952,7 +953,7 @@ PluginSettings {
                                 { value: "icon", label: "Icon only"  },
                                 { value: "text", label: "Text only"  }
                             ]
-                            delegate: DankButton {
+                            delegate: DButton {
                                 required property var modelData
                                 text: modelData.label
                                 buttonHeight: 32
@@ -967,13 +968,13 @@ PluginSettings {
                     Row {
                         spacing: Theme.spacingS
 
-                        DankButton {
+                        DButton {
                             text: "Create Dropdown"
                             iconName: "add"
                             onClicked: root._commitCreateForm()
                         }
 
-                        DankButton {
+                        DButton {
                             text: "Cancel"
                             backgroundColor: Theme.surfaceContainerHigh
                             textColor: Theme.surfaceText
@@ -1034,7 +1035,7 @@ PluginSettings {
                         width: parent.width
                         spacing: Theme.spacingS
 
-                        DankButton {
+                        DButton {
                             text: "Save"
                             iconName: "check"
                             onClicked: {
@@ -1044,7 +1045,7 @@ PluginSettings {
                             }
                         }
 
-                        DankButton {
+                        DButton {
                             text: "Discard"
                             backgroundColor: Theme.surfaceContainerHigh
                             textColor: Theme.error
@@ -1055,7 +1056,7 @@ PluginSettings {
                             }
                         }
 
-                        DankButton {
+                        DButton {
                             text: "Keep editing"
                             backgroundColor: Theme.surfaceContainerHigh
                             textColor: Theme.surfaceText
@@ -1142,7 +1143,7 @@ PluginSettings {
                         anchors.rightMargin: Theme.spacingS
                         spacing: Theme.spacingM
 
-                        DankIcon {
+                        DIcon {
                             name: vicon
                             size: Theme.iconSize
                             color: root.editingVariantId === vid ? Theme.onPrimaryContainer : Theme.surfaceText
@@ -1183,7 +1184,7 @@ PluginSettings {
                         anchors.verticalCenter: parent.verticalCenter
                         color: delArea.containsMouse ? Theme.error : "transparent"
 
-                        DankIcon {
+                        DIcon {
                             anchors.centerIn: parent
                             name: "delete"; size: 16
                             color: delArea.containsMouse ? Theme.onError : Theme.surfaceVariantText
@@ -1253,7 +1254,7 @@ PluginSettings {
                     width: (parent.width - Theme.spacingM * 2) / 3
                     spacing: Theme.spacingXS
                     StyledText { text: "Name"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                    DankTextField {
+                    DTextField {
                         id: editNameField
                         width: parent.width
                         placeholderText: "Menu name"
@@ -1265,7 +1266,7 @@ PluginSettings {
                     width: (parent.width - Theme.spacingM * 2) / 3
                     spacing: Theme.spacingXS
                     StyledText { text: "Label"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                    DankTextField {
+                    DTextField {
                         id: editLabelField
                         width: parent.width
                         placeholderText: "Bar pill text"
@@ -1292,7 +1293,7 @@ PluginSettings {
                         { value: "text", label: "Text only"  }
                     ]
 
-                    delegate: DankButton {
+                    delegate: DButton {
                         required property var modelData
                         text: modelData.label
                         backgroundColor: root.editingPillDisplay === modelData.value
@@ -1322,7 +1323,7 @@ PluginSettings {
             }
 
             // Primary add action, at the top of the list.
-            DankButton {
+            DButton {
                 text: "Add item…"
                 iconName: "add"
                 onClicked: root._openAddDialog(-1)
@@ -1531,7 +1532,7 @@ PluginSettings {
                             color: reorderArea.pressed ? Theme.surfaceContainerHighest : "transparent"
                             anchors.verticalCenter: parent.verticalCenter
 
-                            DankIcon { anchors.centerIn: parent; name: "reorder"; size: 18; color: Theme.surfaceVariantText }
+                            DIcon { anchors.centerIn: parent; name: "reorder"; size: 18; color: Theme.surfaceVariantText }
 
                             MouseArea {
                                 id: reorderArea
@@ -1550,7 +1551,7 @@ PluginSettings {
                             width: 18; height: 32
                             anchors.verticalCenter: parent.verticalCenter
                             visible: itemDelegate.itype === "submenu"
-                            DankIcon {
+                            DIcon {
                                 anchors.centerIn: parent
                                 name: itemDelegate._expanded ? "expand_more" : "chevron_right"
                                 size: 18
@@ -1563,7 +1564,7 @@ PluginSettings {
                             }
                         }
 
-                        DankIcon {
+                        DIcon {
                             name: resolvedIcon
                             size: Theme.iconSize - 4
                             color: Theme.surfaceText
@@ -1618,7 +1619,7 @@ PluginSettings {
                     }
 
                     // Per-row "Move to" — non-folder items with at least one destination.
-                    DankDropdown {
+                    DDropdown {
                         id: moveDropdown
                         visible: itemDelegate._canMove
                         anchors.right: removeItemBtn.left
@@ -1636,7 +1637,7 @@ PluginSettings {
                     }
 
                     // Add-inside (folders only): next adds land in this folder.
-                    DankActionButton {
+                    DActionButton {
                         id: addInsideBtn
                         visible: itemDelegate.itype === "submenu"
                         iconName: "add"
@@ -1656,7 +1657,7 @@ PluginSettings {
                         anchors.right: parent.right
                         anchors.rightMargin: Theme.spacingS
 
-                        DankIcon { anchors.centerIn: parent; name: "close"; size: 14; color: removeItemArea.containsMouse ? Theme.onError : Theme.surfaceVariantText }
+                        DIcon { anchors.centerIn: parent; name: "close"; size: 14; color: removeItemArea.containsMouse ? Theme.onError : Theme.surfaceVariantText }
 
                         MouseArea {
                             id: removeItemArea
@@ -1694,7 +1695,7 @@ PluginSettings {
                             width: 20; height: 20; radius: 10
                             color: Theme.primary
                             visible: insertArea.containsMouse
-                            DankIcon { anchors.centerIn: parent; name: "add"; size: 14; color: Theme.onPrimary }
+                            DIcon { anchors.centerIn: parent; name: "add"; size: 14; color: Theme.onPrimary }
                         }
 
                         MouseArea {
@@ -1784,14 +1785,14 @@ PluginSettings {
                         id: addToRow
                         anchors.centerIn: parent
                         spacing: Theme.spacingXS
-                        DankIcon { name: "folder"; size: 12; color: Theme.onPrimaryContainer; anchors.verticalCenter: parent.verticalCenter }
+                        DIcon { name: "folder"; size: 12; color: Theme.onPrimaryContainer; anchors.verticalCenter: parent.verticalCenter }
                         StyledText {
                             text: "into " + (root._folders.find(f => f.index === root.addTargetParent)?.label || "folder")
                             font.pixelSize: 10
                             color: Theme.onPrimaryContainer
                             anchors.verticalCenter: parent.verticalCenter
                         }
-                        DankIcon {
+                        DIcon {
                             name: "close"; size: 12; color: Theme.onPrimaryContainer
                             anchors.verticalCenter: parent.verticalCenter
                             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.addTargetParent = -1 }
@@ -1843,7 +1844,7 @@ PluginSettings {
                                 id: chipRow
                                 anchors.centerIn: parent
                                 spacing: Theme.spacingXS
-                                DankIcon { name: modelData.icon; size: 14; color: selected ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
+                                DIcon { name: modelData.icon; size: 14; color: selected ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                                 StyledText { text: modelData.label; font.pixelSize: Theme.fontSizeSmall; color: selected ? Theme.primary : Theme.surfaceText; anchors.verticalCenter: parent.verticalCenter }
                             }
 
@@ -1878,7 +1879,7 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankButton {
+                DButton {
                     text: "Custom Action"
                     buttonHeight: 32
                     backgroundColor: root.newItemType === "action" ? Theme.primary : Theme.surfaceContainerHigh
@@ -1886,7 +1887,7 @@ PluginSettings {
                     onClicked: root.newItemType = "action"
                 }
 
-                DankButton {
+                DButton {
                     text: "Plugin"
                     buttonHeight: 32
                     backgroundColor: root.newItemType === "plugin" ? Theme.primary : Theme.surfaceContainerHigh
@@ -1896,7 +1897,7 @@ PluginSettings {
                     onClicked: root.newItemType = "plugin"
                 }
 
-                DankButton {
+                DButton {
                     text: "IPC Command"
                     buttonHeight: 32
                     backgroundColor: root.newItemType === "ipc" ? Theme.primary : Theme.surfaceContainerHigh
@@ -1907,7 +1908,7 @@ PluginSettings {
 
                 // Sub-menus only nest one level, so a folder can only be added at
                 // the top level (not when the add target is a folder).
-                DankButton {
+                DButton {
                     text: "Sub-menu"
                     iconName: "folder"
                     buttonHeight: 32
@@ -1953,7 +1954,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Name"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankTextField {
+                        DTextField {
                             id: submenuFormLabel
                             width: parent.width
                             placeholderText: "e.g. Power, Media…"
@@ -1991,7 +1992,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Label"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankTextField {
+                        DTextField {
                             id: actionLabelField
                             width: parent.width
                             placeholderText: "Terminal"
@@ -2004,7 +2005,7 @@ PluginSettings {
                     width: parent.width
                     spacing: Theme.spacingXS
                     StyledText { text: "Shell Command"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                    DankTextField {
+                    DTextField {
                         id: actionCommandField
                         width: parent.width
                         placeholderText: "kitty --hold"
@@ -2021,7 +2022,7 @@ PluginSettings {
 
                 StyledText { text: "Plugin"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
 
-                DankDropdown {
+                DDropdown {
                     id: pluginPicker
                     width: parent.width
                     options: root.availablePluginNames
@@ -2070,7 +2071,7 @@ PluginSettings {
                         width: parent.width
                     }
 
-                    DankDropdown {
+                    DDropdown {
                         id: pluginCommandPicker
                         width: parent.width
                         enabled: !root.pluginScanning
@@ -2095,7 +2096,7 @@ PluginSettings {
                     // `dms ipc --help` enumerates every handler and can crash the
                     // shell (upstream quickshell wireDef segfault). Toggle/open
                     // needs none of this.
-                    DankButton {
+                    DButton {
                         visible: root.newItemPluginId !== "" && !root.ipcLoaded
                         text: root.ipcLoading ? "Scanning…" : "Detect IPC actions…"
                         iconName: "search"
@@ -2151,7 +2152,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Label override (optional)"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankTextField {
+                        DTextField {
                             id: pluginLabelField
                             width: parent.width
                             placeholderText: "leave blank for plugin default"
@@ -2182,7 +2183,7 @@ PluginSettings {
 
                     // Loading is user-initiated: `dms ipc --help` enumerates every
                     // handler and can crash the shell (upstream wireDef segfault).
-                    DankButton {
+                    DButton {
                         id: refreshIpcBtn
                         text: root.ipcLoading ? "Loading…" : (root.ipcLoaded ? "Refresh" : "Load IPC targets")
                         iconName: "refresh"
@@ -2210,7 +2211,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Target"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankDropdown {
+                        DDropdown {
                             id: ipcTargetPicker
                             width: parent.width
                             emptyText: root.ipcLoaded ? "Select target…" : (root.ipcLoading ? "Loading…" : "Load targets first")
@@ -2227,7 +2228,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Function"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankDropdown {
+                        DDropdown {
                             id: ipcFunctionPicker
                             width: parent.width
                             emptyText: root.newItemIpcTarget ? "Select function…" : "Pick target first"
@@ -2242,7 +2243,7 @@ PluginSettings {
                     width: parent.width
                     spacing: Theme.spacingXS
                     StyledText { text: "Arguments (optional — most actions need none)"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                    DankTextField {
+                    DTextField {
                         id: ipcArgsField
                         width: parent.width
                         placeholderText: "e.g. 50"
@@ -2293,7 +2294,7 @@ PluginSettings {
                         width: (parent.width - Theme.spacingM) / 2
                         spacing: Theme.spacingXS
                         StyledText { text: "Label (optional)"; font.pixelSize: Theme.fontSizeSmall; color: Theme.surfaceVariantText }
-                        DankTextField {
+                        DTextField {
                             id: ipcLabelField
                             width: parent.width
                             placeholderText: root.newItemIpcTarget && root.newItemIpcFunction
@@ -2323,7 +2324,7 @@ PluginSettings {
                         { value: "text", label: "Text only"  }
                     ]
 
-                    delegate: DankButton {
+                    delegate: DButton {
                         required property var modelData
                         text: modelData.label
                         backgroundColor: root.newItemDisplay === modelData.value
@@ -2339,13 +2340,13 @@ PluginSettings {
             Row {
                 spacing: Theme.spacingS
 
-                DankButton {
+                DButton {
                     text: root._isEditing ? "Update Item" : "Add Item"
                     iconName: root._isEditing ? "check" : "add"
                     onClicked: root._commitItemForm()
                 }
 
-                DankButton {
+                DButton {
                     text: "Cancel"
                     backgroundColor: Theme.surfaceContainerHigh
                     textColor: Theme.surfaceText
